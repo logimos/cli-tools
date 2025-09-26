@@ -1,0 +1,111 @@
+#!/bin/bash
+# Git Squash Wrapper - Simple interface for the git rebase and squash tool
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_TOOL="$SCRIPT_DIR/git_rebase_squash.py"
+
+# Function to show usage
+show_usage() {
+    echo -e "${BLUE}Git Squash Tool${NC}"
+    echo "A safer way to rebase with main and squash commits"
+    echo ""
+    echo "Usage:"
+    echo "  $0 [options]"
+    echo ""
+    echo "Options:"
+    echo "  -s, --squash N     Squash the last N commits"
+    echo "  -m, --main BRANCH  Main branch name (default: main)"
+    echo "  -r, --repo PATH    Repository path (default: current directory)"
+    echo "  --status           Show repository status"
+    echo "  --restore          Restore from backup"
+    echo "  --backup           Create backup only"
+    echo "  -h, --help         Show this help"
+    echo ""
+    echo "Examples:"
+    echo "  $0 --squash 3                    # Rebase with main and squash last 3 commits"
+    echo "  $0 --squash 5 --main develop     # Use 'develop' as main branch"
+    echo "  $0 --status                       # Check current status"
+    echo "  $0 --restore                      # Restore from backup if something went wrong"
+}
+
+# Parse arguments
+SQUASH_COUNT=""
+MAIN_BRANCH="main"
+REPO_PATH="."
+ACTION="run"
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -s|--squash)
+            SQUASH_COUNT="$2"
+            shift 2
+            ;;
+        -m|--main)
+            MAIN_BRANCH="$2"
+            shift 2
+            ;;
+        -r|--repo)
+            REPO_PATH="$2"
+            shift 2
+            ;;
+        --status)
+            ACTION="status"
+            shift
+            ;;
+        --restore)
+            ACTION="restore"
+            shift
+            ;;
+        --backup)
+            ACTION="backup"
+            shift
+            ;;
+        -h|--help)
+            show_usage
+            exit 0
+            ;;
+        *)
+            echo -e "${RED}Unknown option: $1${NC}"
+            show_usage
+            exit 1
+            ;;
+    esac
+done
+
+# Check if Python tool exists
+if [[ ! -f "$PYTHON_TOOL" ]]; then
+    echo -e "${RED}Error: Python tool not found at $PYTHON_TOOL${NC}"
+    exit 1
+fi
+
+# Build command arguments
+ARGS=("--repo" "$REPO_PATH" "--main-branch" "$MAIN_BRANCH")
+
+case $ACTION in
+    "status")
+        ARGS+=("--status")
+        ;;
+    "restore")
+        ARGS+=("--restore")
+        ;;
+    "backup")
+        ARGS+=("--backup-only")
+        ;;
+    "run")
+        if [[ -n "$SQUASH_COUNT" ]]; then
+            ARGS+=("--squash" "$SQUASH_COUNT")
+        fi
+        ;;
+esac
+
+# Run the Python tool
+echo -e "${BLUE}Running Git Rebase and Squash Tool...${NC}"
+python3 "$PYTHON_TOOL" "${ARGS[@]}"

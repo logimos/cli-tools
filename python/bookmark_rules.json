@@ -1,0 +1,80 @@
+{
+  "categories": {
+    "Social Media": {
+      "patterns": [
+        "facebook", "twitter", "instagram", "linkedin", "youtube", "tiktok", "reddit",
+        "snapchat", "pinterest", "discord", "telegram", "whatsapp", "messenger"
+      ],
+      "description": "Social networking and communication platforms"
+    },
+    "News": {
+      "patterns": [
+        "news", "bbc", "cnn", "reuters", "guardian", "nytimes", "washingtonpost",
+        "bloomberg", "techcrunch", "hackernews", "slashdot", "arstechnica"
+      ],
+      "description": "News and information websites"
+    },
+    "Development": {
+      "patterns": [
+        "github", "stackoverflow", "dev.to", "medium", "docs.", "api.", "developer",
+        "gitlab", "bitbucket", "npm", "pypi", "docker", "kubernetes", "aws", "azure"
+      ],
+      "description": "Development tools and resources"
+    },
+    "Shopping": {
+      "patterns": [
+        "amazon", "ebay", "shop", "store", "buy", "purchase", "cart", "checkout",
+        "etsy", "alibaba", "walmart", "target", "bestbuy", "newegg"
+      ],
+      "description": "E-commerce and shopping websites"
+    },
+    "Entertainment": {
+      "patterns": [
+        "netflix", "hulu", "disney", "spotify", "music", "youtube", "twitch",
+        "gaming", "steam", "epic", "playstation", "xbox", "nintendo"
+      ],
+      "description": "Entertainment and media platforms"
+    },
+    "Work": {
+      "patterns": [
+        "office", "teams", "slack", "zoom", "calendar", "gmail", "outlook",
+        "trello", "asana", "jira", "confluence", "notion", "airtable"
+      ],
+      "description": "Work and productivity tools"
+    },
+    "Education": {
+      "patterns": [
+        "coursera", "udemy", "khan", "edu", "learning", "tutorial", "course",
+        "edx", "pluralsight", "lynda", "skillshare", "masterclass"
+      ],
+      "description": "Educational resources and courses"
+    },
+    "Finance": {
+      "patterns": [
+        "bank", "paypal", "stripe", "venmo", "cashapp", "investing", "trading",
+        "robinhood", "fidelity", "vanguard", "mint", "quickbooks"
+      ],
+      "description": "Financial services and tools"
+    },
+    "Health": {
+      "patterns": [
+        "health", "medical", "fitness", "gym", "workout", "nutrition", "doctor",
+        "pharmacy", "wellness", "mental-health", "therapy"
+      ],
+      "description": "Health and wellness resources"
+    }
+  },
+  "toolbar_folders": [
+    "Development",
+    "Work", 
+    "Social Media",
+    "News"
+  ],
+  "settings": {
+    "min_folder_size": 1,
+    "duplicate_threshold": 0.95,
+    "max_toolbar_bookmarks": 20,
+    "auto_organize": true,
+    "backup_before_clean": true
+  }
+}
